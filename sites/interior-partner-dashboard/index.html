@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>인테리어 파트너 구매현황 · 구매 확률 대시보드</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <section class="hero-card" aria-labelledby="dashboard-title">
+        <div>
+          <p class="eyebrow">Interior Partner Sales Intelligence</p>
+          <h1 id="dashboard-title">인테리어 파트너 구매현황 &amp; 구매 확률 대시보드</h1>
+          <p class="hero-copy">
+            파트너별 견적, 계약, 구매 확률을 한 화면에서 확인하고 우선순위가 높은 파이프라인을 빠르게 선별하세요.
+          </p>
+        </div>
+        <div class="hero-actions" aria-label="대시보드 필터">
+          <label>
+            기간
+            <select id="periodFilter">
+              <option value="all">전체</option>
+              <option value="thisMonth">이번 달</option>
+              <option value="next30">향후 30일</option>
+            </select>
+          </label>
+          <label>
+            지역
+            <select id="regionFilter">
+              <option value="all">전체 지역</option>
+              <option value="서울">서울</option>
+              <option value="경기">경기</option>
+              <option value="부산">부산</option>
+              <option value="대구">대구</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="metric-grid" aria-label="핵심 구매 지표">
+        <article class="metric-card">
+          <span class="metric-label">총 구매액</span>
+          <strong id="totalPurchase">-</strong>
+          <small id="purchaseTrend">전월 대비 +0%</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">평균 구매 확률</span>
+          <strong id="avgProbability">-</strong>
+          <small>견적 단계 가중 평균</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">활성 파트너</span>
+          <strong id="activePartners">-</strong>
+          <small>최근 30일 거래 기준</small>
+        </article>
+        <article class="metric-card alert">
+          <span class="metric-label">고확률 예상 매출</span>
+          <strong id="weightedRevenue">-</strong>
+          <small>구매 확률 70% 이상</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel" aria-labelledby="pipeline-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Pipeline</p>
+              <h2 id="pipeline-title">단계별 구매 현황</h2>
+            </div>
+            <span class="badge">실시간 샘플 데이터</span>
+          </div>
+          <div id="pipelineChart" class="bar-chart" role="img" aria-label="단계별 구매 금액 막대 차트"></div>
+        </article>
+
+        <article class="panel probability-panel" aria-labelledby="probability-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Probability</p>
+              <h2 id="probability-title">구매 확률 분포</h2>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <div id="probabilityDonut" class="donut" aria-label="구매 확률 분포 도넛 차트"></div>
+            <ul id="probabilityLegend" class="legend"></ul>
+          </div>
+        </article>
+
+        <article class="panel table-panel" aria-labelledby="partner-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Partner Ranking</p>
+              <h2 id="partner-title">파트너별 구매현황</h2>
+            </div>
+            <button id="sortProbability" class="ghost-button" type="button">구매 확률순</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>파트너</th>
+                  <th>지역</th>
+                  <th>단계</th>
+                  <th>구매액</th>
+                  <th>구매 확률</th>
+                  <th>다음 액션</th>
+                </tr>
+              </thead>
+              <tbody id="partnerRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel insights-panel" aria-labelledby="insight-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Action Insights</p>
+              <h2 id="insight-title">오늘의 우선순위</h2>
+            </div>
+          </div>
+          <ul id="insightList" class="insight-list"></ul>
+        </article>
+      </section>
+    </main>
+    <script src="./dashboard.js"></script>
+  </body>
+</html>
